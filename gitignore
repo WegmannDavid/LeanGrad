@@ -1,1 +1,19 @@
-.*
+# Lean build artifacts
+/.lake/
+/lake-packages/
+/build/
+
+# Lean compiled files
+*.olean
+*.trace
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
