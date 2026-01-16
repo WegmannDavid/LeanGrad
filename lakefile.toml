@@ -1,0 +1,10 @@
+name = "AutoGrad"
+version = "0.1.0"
+defaultTargets = ["autoGrad"]
+
+[[lean_lib]]
+name = "AutoGrad"
+
+[[lean_exe]]
+name = "autoGrad"
+root = "Main"
