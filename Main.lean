@@ -1,4 +1,3 @@
-import AutoGrad.ReverseMode.Examples
+import AutoGrad.ReverseMode.Examples.MNIST
 
-def main : IO Unit := do
-  trainLinearRegressionModel1
+def main : IO Unit := trainLinearMNISTModel

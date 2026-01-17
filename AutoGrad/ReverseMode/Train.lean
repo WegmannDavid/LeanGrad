@@ -1,4 +1,5 @@
 import AutoGrad.ReverseMode.Learner
+import AutoGrad.Data.Random
 
 def meanSquaredErrorLoss {A I}
   [AI : Indexed A I Float] (target : A) : Learner
@@ -33,7 +34,7 @@ def gradAndLoss [PI : Indexed P I Float] [Indexed A J Float] [Indexed B K Float]
         (PI.get pAcc i) - (dp (Sum.inl i) ()))
       ⟨ pAcc', lossAcc + loss ⟩) (PI.ofFn (fun _ => 0.0), 0.0)
 
-def train [PI : Indexed P I Float] [Indexed A J Float] [Indexed B K Float]
+def gradientDescent [PI : Indexed P I Float] [Indexed A J Float] [Indexed B K Float]
  (f : Learner P I A J B K)
  (lossFn : B → Learner Unit Empty B K Float Unit)
  (initialParams : P)
@@ -50,3 +51,29 @@ def train [PI : Indexed P I Float] [Indexed A J Float] [Indexed B K Float]
       PI.get params i - learningRate * PI.get grads i)
     IO.println s!"Epoch {epoch + 1}, Loss: {loss}"
   return (params, finalLoss)
+
+def stochasticGradientDescent [PI : Indexed P I Float] [Indexed A J Float] [Indexed B K Float]
+ (f : Learner P I A J B K)
+ (lossFn : B → Learner Unit Empty B K Float Unit)
+ (initialParams : P)
+ (D : Dataset A J B K)
+ (batchSize : Nat)
+ (learningRate : Float)
+ (epochs : Nat) :
+    IO (P × Float) :=
+  if H : D.size = 0 then
+    IO.println "Dataset is empty!" *> pure (initialParams, 0.0)
+  else do
+    let H : NeZero D.size := NeZero.mk H
+    let mut params := initialParams
+    let mut finalLoss := 0.0
+    for epoch in [0:epochs] do
+      let batchIndices : BatchIndicies D.size ← randBatch batchSize
+      let batch : Dataset A J B K :=
+        batchIndices.foldl (fun acc i => acc.push D[i]) #[]
+      let (grads, loss) := gradAndLoss f lossFn params batch
+      finalLoss := loss
+      params := PI.ofFn (fun i =>
+        PI.get params i - learningRate * PI.get grads i)
+      IO.println s!"Epoch {epoch + 1}, Loss: {loss}"
+    return (params, finalLoss)

@@ -1,19 +1,23 @@
-import AutoGrad.Defs
-import AutoGrad.Matrix
+import AutoGrad.Indexed.Matrix
+import AutoGrad.Data.Defs
 
 -- A learner takes parameters of size p and inputs of size n to outputs of size m.
 -- It also provides derivatives with respect to parameters and inputs:
 -- dp p a i k is the derivative ∂ f (a)[k] / ∂ p[i]
 -- dx p a j k is the derivative ∂ f (a)[k] / ∂ a[j]
-structure Learner (P I A J B K : Type) [Indexed P I Float] [Indexed A J Float] [Indexed B K Float] where
+structure Learner (P I A J B K : Type) [FData P I] [FData A J] [FData B K] where
   forwardOnly : P → A → B
   forwardAndReverseMode : P → A → (B × (I → K → Float) × (J → K → Float))
 
   totalflopsForwardOnly : Nat
   totalflopsForwardAndReverseMode : Nat
 
+instance FDataUnit : FData Unit Empty where
+  get _ i := nomatch i
+  ofFnM _ := pure ()
+
 def compose {P I A J B K Q L M C : Type}
-  [Indexed P I Float] [Indexed A J Float] [Indexed B K Float] [Indexed Q L Float] [Indexed C M Float]
+  [FData P I] [FData A J] [FData B K] [FData Q L] [FData C M]
   (g : Learner Q L B K C M) (f : Learner P I A J B K) : Learner (P × Q) (I ⊕ L) A J C M :=
   { forwardOnly := λ (pq : P × Q) (a : A) =>
       let (p, q) := pq
@@ -38,6 +42,7 @@ def compose {P I A J B K Q L M C : Type}
 infixl:80 " ⟪ " => compose
 notation:80 "[" n "]⟪" f => (f : Learner _ _ _ _ (Vector Float n) (Fin n))
 notation:80 g "⟪[" n "]" => (g : Learner _ _ (Vector Float n) (Fin n) _ _)
+notation:80 g "⟨[" n "]⟨" f => (compose _ _ _ _ (Vector Float n) (Fin n) _ _ _ _ g f)
 
 
 def linearLayer :
