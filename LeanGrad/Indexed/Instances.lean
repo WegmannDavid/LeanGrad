@@ -1,4 +1,4 @@
-import AutoGrad.Indexed.Indexed
+import LeanGrad.Indexed.Indexed
 
 instance VecIsIndexed {n : Nat} {α : Type} : Indexed (Vector α n) (Fin n) α where
   get v i := v.get i

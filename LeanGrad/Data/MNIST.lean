@@ -66,14 +66,14 @@ def loadMNISTLabels (path : String) : IO (Array MNISTLabel) := do
 
 def loadTrainingMNISTDataSet : IO MNISTDataSet := do
   IO.println "Loading MNIST training set..."
-  let images ← loadMNISTImages "AutoGrad/Data/MNIST/train-images-idx3-ubyte"
-  let labels ← loadMNISTLabels "AutoGrad/Data/MNIST/train-labels-idx1-ubyte"
+  let images ← loadMNISTImages "LeanGrad/Data/MNIST/train-images-idx3-ubyte"
+  let labels ← loadMNISTLabels "LeanGrad/Data/MNIST/train-labels-idx1-ubyte"
   IO.println "Done."
   return Array.zip images labels
 
 def loadTestMNISTDataSet : IO MNISTDataSet := do
   IO.println "Loading MNIST test set..."
-  let images ← loadMNISTImages "AutoGrad/Data/MNIST/t10k-images-idx3-ubyte"
-  let labels ← loadMNISTLabels "AutoGrad/Data/MNIST/t10k-labels-idx1-ubyte"
+  let images ← loadMNISTImages "LeanGrad/Data/MNIST/t10k-images-idx3-ubyte"
+  let labels ← loadMNISTLabels "LeanGrad/Data/MNIST/t10k-labels-idx1-ubyte"
   IO.println "Done."
   return Array.zip images labels

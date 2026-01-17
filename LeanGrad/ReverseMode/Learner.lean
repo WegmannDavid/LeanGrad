@@ -85,7 +85,7 @@ def mapLayer [H : Indexed A I Float] (f : Float → Float) (f' : Float → Float
   { forwardOnly := fun _ a => Indexed.ofFn (fun i => f (H.get a i))
   , forwardAndReverseMode := fun _ a =>
       let y := Indexed.ofFn (fun i => f (H.get a i))
-      let dp : Empty → I → Float := fun e i => nomatch e
+      let dp : Empty → I → Float := fun e _ => nomatch e
       let dx : I → I → Float := fun j i =>
         if i == j then f' (H.get a i) else 0
       (y, dp, dx)
