@@ -1,10 +1,10 @@
-name = "AutoGrad"
+name = "LeanGrad"
 version = "0.1.0"
-defaultTargets = ["autoGrad"]
+defaultTargets = ["leanGrad"]
 
 [[lean_lib]]
-name = "AutoGrad"
+name = "LeanGrad"
 
 [[lean_exe]]
-name = "autoGrad"
+name = "leanGrad"
 root = "Main"

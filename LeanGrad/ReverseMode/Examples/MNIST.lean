@@ -1,5 +1,5 @@
-import AutoGrad.Data.MNIST
-import AutoGrad.ReverseMode.Train
+import LeanGrad.Data.MNIST
+import LeanGrad.ReverseMode.Train
 
 
 def linearMNISTModel1 := [10]⟪ linearLayer ⟪[28 * 28]

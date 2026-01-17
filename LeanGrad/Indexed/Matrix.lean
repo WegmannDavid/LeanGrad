@@ -1,5 +1,5 @@
-import AutoGrad.Indexed.Instances
-import AutoGrad.Indexed.Sum
+import LeanGrad.Indexed.Instances
+import LeanGrad.Indexed.Sum
 
 structure Matrix (α : Type) (n m : Nat) where
   rows : Vector (Vector α m) n

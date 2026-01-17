@@ -1,4 +1,4 @@
-import AutoGrad.Indexed.Index
+import LeanGrad.Indexed.Index
 
 class Indexed (C : Type) (I V : outParam Type) extends Index I where
   get : C → I → V

@@ -1,6 +1,6 @@
 
 --load MNIST data from binary files located at Data/MNIST
-import AutoGrad.Data.Defs
+import LeanGrad.Data.Defs
 
 abbrev MNISTImage : Type := Vector Float (28 * 28)
 abbrev MNISTLabel : Type := Vector Float 10
@@ -39,8 +39,8 @@ def loadMNISTImages (path : String) : IO (Array MNISTImage) := do
   let file ← IO.FS.Handle.mk path IO.FS.Mode.read
   let _ ← readUInt32BE file -- magic number
   let numImages ← readUInt32BE file
-  let numRows ← readUInt32BE file
-  let numCols ← readUInt32BE file
+  let _ ← readUInt32BE file -- skip number of rows
+  let _ ← readUInt32BE file -- skip number of columns
   let mut images : Array MNISTImage := #[]
   for _ in [0:numImages.toNat] do
     let imgData ← readNextImage file

@@ -1,5 +1,5 @@
-import AutoGrad.Indexed.Matrix
-import AutoGrad.Data.Defs
+import LeanGrad.Indexed.Matrix
+import LeanGrad.Data.Defs
 
 -- A learner takes parameters of size p and inputs of size n to outputs of size m.
 -- It also provides derivatives with respect to parameters and inputs:

@@ -1,3 +1,3 @@
-import AutoGrad.ReverseMode.Examples.MNIST
+import LeanGrad.ReverseMode.Examples.MNIST
 
 def main : IO Unit := trainLinearMNISTModel

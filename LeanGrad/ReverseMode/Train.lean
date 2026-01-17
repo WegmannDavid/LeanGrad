@@ -1,5 +1,5 @@
-import AutoGrad.ReverseMode.Learner
-import AutoGrad.Data.Random
+import LeanGrad.ReverseMode.Learner
+import LeanGrad.Data.Random
 
 def meanSquaredErrorLoss {A I}
   [AI : Indexed A I Float] (target : A) : Learner

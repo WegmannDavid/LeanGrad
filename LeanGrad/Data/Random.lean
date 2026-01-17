@@ -1,4 +1,4 @@
-import AutoGrad.Data.Defs
+import LeanGrad.Data.Defs
 
 def randFloat (lo hi : Float) : IO Float := do
   let r ← IO.rand 0 UInt64.size

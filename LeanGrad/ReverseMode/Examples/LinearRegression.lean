@@ -1,5 +1,5 @@
-import AutoGrad.ReverseMode.Learner
-import AutoGrad.ReverseMode.Train
+import LeanGrad.ReverseMode.Learner
+import LeanGrad.ReverseMode.Train
 
 def linearRegressionDataset1 : Dataset (Vector Float 1) (Fin 1) (Vector Float 1) (Fin 1) :=
   #[ (.ofFn (fun _ => 2.0), .ofFn (fun _ => 1.0))

@@ -1,4 +1,4 @@
-import AutoGrad.Indexed.Instances
+import LeanGrad.Indexed.Instances
 
 abbrev FData A I := Indexed A I Float
 
